@@ -7,7 +7,7 @@ import type { BlogPostListItem } from "@/sanity/blog-posts";
 export default function BlogPostList({ posts }: { posts: BlogPostListItem[] }) {
   return (
     <ul className="grid gap-3.5">
-      {posts.map((post) => (
+      {posts.map((post, index) => (
         <li key={post.slug}>
           <article className="site-panel">
             <Link
@@ -35,6 +35,8 @@ export default function BlogPostList({ posts }: { posts: BlogPostListItem[] }) {
                     src={post.cover.url}
                     alt={post.cover.alt ?? ""}
                     fill
+                    preload={index === 0}
+                    fetchPriority={index === 0 ? "high" : undefined}
                     sizes="(min-width: 1280px) 405px, (min-width: 640px) 35vw, calc(100vw - 40px)"
                     className="object-contain"
                   />
