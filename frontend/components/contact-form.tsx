@@ -21,9 +21,9 @@ export default function ContactForm() {
               Nome
             </label>
             <input
+              id="nome"
               type="text"
               name="nome"
-              placeholder="Seu nome"
               required
               className="bg-background border border-[#2a2a2a] rounded-xl p-3 w-full text-sm sm:text-base"
             />
@@ -36,6 +36,7 @@ export default function ContactForm() {
               Email
             </label>
             <input
+              id="email"
               type="email"
               name="email"
               placeholder="seu@email.com"
@@ -52,9 +53,9 @@ export default function ContactForm() {
             Assunto
           </label>
           <input
+            id="assunto"
             type="text"
             name="assunto"
-            placeholder="Assunto da mensagem"
             required
             className="bg-background border border-[#2a2a2a] rounded-xl p-3 text-sm sm:text-base"
           />
@@ -67,8 +68,8 @@ export default function ContactForm() {
             Mensagem
           </label>
           <textarea
+            id="mensagem"
             name="mensagem"
-            placeholder="Escreva sua mensagem aqui..."
             required
             className="bg-background border border-[#2a2a2a] rounded-xl p-3 resize-none flex-1 min-h-40 sm:min-h-56 text-sm sm:text-base"
           />
@@ -76,7 +77,7 @@ export default function ContactForm() {
         {state?.error && <p className="text-sm text-red-400">{state.error}</p>}
         {state?.success && (
           <p className="text-sm text-green-400">
-            Mensagem enviada com sucesso! Em breve entrarei em contato.
+            Formulário recebido.
           </p>
         )}
         <button

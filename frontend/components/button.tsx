@@ -8,27 +8,6 @@ interface ButtonProps {
   className?: string;
 }
 
-/** Arrow icon pointing up-right (external link style) */
-function ArrowIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M7 17L17 7" />
-      <path d="M7 7h10v10" />
-    </svg>
-  );
-}
-
 const variantStyles = {
   primary:
     "bg-white text-slate-900 hover:bg-slate-100 shadow-sm hover:shadow-md border border-slate-200",
@@ -44,7 +23,7 @@ export default function Button({
   className = "",
 }: ButtonProps) {
   const baseStyles =
-    "inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium transition-all duration-300 w-fit hover:scale-105";
+    "inline-flex items-center px-6 py-3 rounded-xl font-medium transition-all duration-300 w-fit hover:scale-105";
 
   const combinedClassName = `${baseStyles} ${variantStyles[variant]} ${className}`;
 
@@ -52,7 +31,6 @@ export default function Button({
     return (
       <Link href={href} className={combinedClassName}>
         {children}
-        <ArrowIcon />
       </Link>
     );
   }
@@ -60,7 +38,6 @@ export default function Button({
   return (
     <button type="button" onClick={onClick} className={combinedClassName}>
       {children}
-      <ArrowIcon />
     </button>
   );
 }
