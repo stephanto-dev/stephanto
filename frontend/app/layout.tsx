@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import { siteUrl } from "@/sanity/blog-config";
-import { defaultOpenGraph } from "@/lib/structured-data";
+import { defaultImage, defaultOpenGraph } from "@/lib/structured-data";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -13,7 +13,8 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   openGraph: { ...defaultOpenGraph, type: "website", url: siteUrl, title: "Stephanto | Founder & Developer", description: "Conheça o trabalho de Vinícius Stephanto, fundador da Steffer e especialista em desenvolvimento Fullstack" },
-  twitter: { card: "summary_large_image", site: "@StephantoDev", creator: "@StephantoDev" },
+  twitter: { card: "summary_large_image", site: "@StephantoDev", creator: "@StephantoDev", images: [defaultImage] },
+  alternates: { types: { "application/rss+xml": "/blog/rss.xml" } },
   title: "Stephanto | Founder & Developer",
   description:
     "Conheça o trabalho de Vinícius Stephanto, fundador da Steffer e especialista em desenvolvimento Fullstack",
@@ -61,6 +62,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} antialiased font-sans bg-background text-foreground`}
       >
+        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-black focus:outline-2 focus:outline-offset-2">Pular para o conteúdo</a>
         <main className="min-h-screen">{children}</main>
       </body>
     </html>

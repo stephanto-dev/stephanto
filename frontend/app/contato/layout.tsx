@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { defaultOpenGraph } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/contato" },
+  alternates: { canonical: "/contato", types: { "application/rss+xml": "/blog/rss.xml" } },
   openGraph: { ...defaultOpenGraph, type: "website", url: "/contato", title: "Contato | Stephanto", description: "Entre em contato com o Stephanto" },
   title: "Contato | Stephanto",
   description: "Entre em contato com o Stephanto",

@@ -1,5 +1,4 @@
 import { cache } from "react";
-import { connection } from "next/server";
 import { createClient } from "next-sanity";
 import { blogPostType, sanityApiVersion, sanityDataset, sanityProjectId } from "./blog-config";
 
@@ -38,7 +37,6 @@ const publishedClient = createClient({
 
 /** Reads the public article index from Sanity Content Lake, the blog's content store. */
 export async function getPublishedBlogPosts() {
-  await connection();
   return publishedClient.fetch<BlogPostListItem[]>(
     `${publishedPostFilter} | order(publishedAt desc) { ${summaryFields}, cover { "url": asset->url, alt } }`,
     { type: blogPostType },

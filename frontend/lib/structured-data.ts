@@ -3,12 +3,12 @@ import { blogAuthor, blogDescription, blogPath, getBlogPostPath, siteUrl } from 
 export const personId = `${siteUrl}/#person`;
 export const websiteId = `${siteUrl}/#website`;
 export const blogId = `${siteUrl}${blogPath}#blog`;
-export const defaultImage = { url: `${siteUrl}/Vinicius_Stephanto.jpg`, width: 3000, height: 4500, alt: blogAuthor };
+export const defaultImage = { url: `${siteUrl}/opengraph-image`, width: 1200, height: 630, alt: "Vinícius Stephanto — engenheiro de software full-stack e fundador da Steffer" };
 export const defaultOpenGraph = { siteName: blogAuthor, locale: "pt_BR", images: [defaultImage] };
 
 export const person = {
   "@type": "Person", "@id": personId, name: blogAuthor, url: siteUrl,
-  image: defaultImage.url, jobTitle: "Engenheiro de software full-stack",
+  image: `${siteUrl}/Vinicius_Stephanto.jpg`, jobTitle: "Engenheiro de software full-stack",
   description: "Engenheiro de software full-stack e fundador da Steffer. Trabalho com React, Node.js, Django e Python.",
   worksFor: { "@type": "Organization", name: "Steffer", url: "https://steffer.com.br" },
   knowsAbout: ["React", "Node.js", "Django", "Python", "engenharia de software"],

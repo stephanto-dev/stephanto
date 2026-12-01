@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { connection } from "next/server";
 import { blogPath, getBlogPostPath, siteUrl } from "@/sanity/blog-config";
 import { getPublishedBlogPosts } from "@/sanity/blog-posts";
+
+export const revalidate = 60;
 
 const staticPagesLastModified = "2026-12-01";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  await connection();
   let posts: Awaited<ReturnType<typeof getPublishedBlogPosts>> = [];
   try {
     posts = await getPublishedBlogPosts();

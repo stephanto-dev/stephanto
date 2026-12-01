@@ -141,7 +141,7 @@ export default function Hero() {
           Engenheiro de software full-stack e fundador da{" "}
           <a
             href="https://steffer.com.br"
-            className="text-primary hover:text-slate-300 transition-all duration-300"
+            className="text-primary underline underline-offset-4 decoration-1 focus-visible:outline-2 focus-visible:outline-offset-4 hover:text-slate-300 transition-all duration-300"
           >
             Steffer
           </a>

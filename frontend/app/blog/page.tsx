@@ -6,10 +6,12 @@ import Link from "next/link";
 import { blogDescription, blogPath, getBlogPostPath, siteUrl } from "@/sanity/blog-config";
 import { getPublishedBlogPosts } from "@/sanity/blog-posts";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Blog | Stephanto",
   description: blogDescription,
-  alternates: { canonical: new URL(blogPath, siteUrl) },
+  alternates: { canonical: new URL(blogPath, siteUrl), types: { "application/rss+xml": "/blog/rss.xml" } },
   openGraph: { ...defaultOpenGraph, type: "website", title: "Blog | Stephanto", description: blogDescription, url: blogPath },
   twitter: { card: "summary_large_image", site: "@StephantoDev", creator: "@StephantoDev", title: "Blog | Stephanto", description: blogDescription, images: defaultOpenGraph.images },
 };

@@ -6,7 +6,7 @@ export default function Contato() {
   return (
     <>
       <Header />
-      <section className="flex flex-col justify-between gap-10 sm:gap-12 lg:gap-16 px-6 sm:px-10 lg:px-24 py-8 sm:py-10 lg:py-10 w-full">
+      <section id="conteudo" tabIndex={-1} className="flex flex-col justify-between gap-10 sm:gap-12 lg:gap-16 px-6 sm:px-10 lg:px-24 py-8 sm:py-10 lg:py-10 w-full focus:outline-none">
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold animate-fade-in-up">
           Entre em contato
         </h1>

@@ -1,8 +1,7 @@
 import { getBlogPostPath, siteUrl } from "@/sanity/blog-config";
 import { getPublishedBlogPosts } from "@/sanity/blog-posts";
-import { connection } from "next/server";
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 function shortDescription(description: string) {
   const text = (description ?? "").replace(/\s+/g, " ").trim();
@@ -13,7 +12,6 @@ function shortDescription(description: string) {
 }
 
 export async function GET() {
-  await connection();
   let articles: string[] = [];
   try {
     const posts = await getPublishedBlogPosts();
@@ -33,6 +31,9 @@ export async function GET() {
     `- [Blog](${siteUrl}/blog)`,
     `- [Contato](${siteUrl}/contato)`,
     "",
+    "## Feeds",
+    `- [RSS](${siteUrl}/blog/rss.xml)`,
+    "",
     "## Artigos",
     ...articles,
     "",
@@ -44,6 +45,6 @@ export async function GET() {
   ].join("\n");
 
   return new Response(body, {
-    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, s-maxage=300" },
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, s-maxage=60" },
   });
 }
