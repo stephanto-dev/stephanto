@@ -13,6 +13,7 @@ interface BlogPostSummary {
 
 interface BlogPost extends BlogPostSummary {
   body: string;
+  cover: { url: string | null; alt: string | null; dimensions: { width: number; height: number } | null } | null;
 }
 
 interface BlogPostListItem extends BlogPostSummary {
@@ -45,7 +46,7 @@ export async function getPublishedBlogPosts() {
 /** Shares the published article query between the page and its metadata. */
 export const getPublishedBlogPostBySlug = cache(async (slug: string) => {
   return publishedClient.fetch<BlogPost | null>(
-    `${publishedPostFilter}[slug.current == $slug][0] { ${summaryFields}, body }`,
+    `${publishedPostFilter}[slug.current == $slug][0] { ${summaryFields}, body, cover { "url": asset->url, alt, "dimensions": asset->metadata.dimensions { width, height } } }`,
     { type: blogPostType, slug },
     queryOptions,
   );

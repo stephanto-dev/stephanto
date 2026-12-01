@@ -13,9 +13,9 @@ export default function ContactDetail({
     "flex w-fit min-w-0 flex-col gap-1 hover:scale-105 transition-all duration-300";
   const body = (
     <>
-      <h1 className="text-sm sm:text-base font-medium text-slate-400">
+      <h3 className="text-sm sm:text-base font-medium text-slate-400">
         {title}
-      </h1>
+      </h3>
       <p className="text-sm sm:text-base break-words">{content}</p>
     </>
   );

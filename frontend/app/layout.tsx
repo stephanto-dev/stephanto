@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
+import { siteUrl } from "@/sanity/blog-config";
+import { defaultOpenGraph } from "@/lib/structured-data";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -9,6 +11,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  openGraph: { ...defaultOpenGraph, type: "website", url: siteUrl, title: "Stephanto | Founder & Developer", description: "Conheça o trabalho de Vinícius Stephanto, fundador da Steffer e especialista em desenvolvimento Fullstack" },
+  twitter: { card: "summary_large_image", site: "@StephantoDev", creator: "@StephantoDev" },
   title: "Stephanto | Founder & Developer",
   description:
     "Conheça o trabalho de Vinícius Stephanto, fundador da Steffer e especialista em desenvolvimento Fullstack",

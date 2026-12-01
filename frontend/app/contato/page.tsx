@@ -13,17 +13,17 @@ export default function Contato() {
 
         <div className="flex flex-col lg:flex-row justify-center items-stretch gap-8 lg:gap-10">
           <div className="flex flex-col bg-[#1a1a1a] p-6 sm:p-8 lg:p-12 rounded-xl border border-[#2a2a2a] w-full lg:w-3/5 min-h-0 animate-fade-in-up-delay-100">
-            <h1 className="text-2xl sm:text-3xl font-bold mb-1 sm:mb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-1 sm:mb-2">
               Envie uma mensagem
-            </h1>
+            </h2>
             <ContactForm />
           </div>
 
           <div className="flex flex-col items-center gap-8 w-full lg:w-2/5">
             <div className="flex flex-col gap-5 sm:gap-6 bg-[#1a1a1a] p-6 sm:p-8 lg:p-12 rounded-xl border border-[#2a2a2a] w-full animate-fade-in-up-delay-200">
-              <h1 className="text-2xl sm:text-3xl font-bold">
+              <h2 className="text-2xl sm:text-3xl font-bold">
                 Informações de contato
-              </h1>
+              </h2>
               <ContactDetail
                 title="Email"
                 content="vinicius@stephanto.com.br"
@@ -34,7 +34,7 @@ export default function Contato() {
               />
             </div>
             <div className="flex flex-col gap-5 sm:gap-6 bg-[#1a1a1a] p-6 sm:p-8 lg:p-12 rounded-xl border border-[#2a2a2a] w-full animate-fade-in-up-delay-300">
-              <h1 className="text-2xl sm:text-3xl font-bold">Redes sociais</h1>
+              <h2 className="text-2xl sm:text-3xl font-bold">Redes sociais</h2>
               <ContactDetail
                 title="LinkedIn"
                 content="Vinicius Stephanto"

@@ -1,3 +1,5 @@
+import StructuredData from "@/components/structured-data";
+import { blogStructuredData, defaultOpenGraph } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,6 +10,8 @@ export const metadata: Metadata = {
   title: "Blog | Stephanto",
   description: blogDescription,
   alternates: { canonical: new URL(blogPath, siteUrl) },
+  openGraph: { ...defaultOpenGraph, type: "website", title: "Blog | Stephanto", description: blogDescription, url: blogPath },
+  twitter: { card: "summary_large_image", site: "@StephantoDev", creator: "@StephantoDev", title: "Blog | Stephanto", description: blogDescription, images: defaultOpenGraph.images },
 };
 
 export default async function BlogPage() {
@@ -15,6 +19,7 @@ export default async function BlogPage() {
 
   return (
     <section aria-labelledby="blog-title">
+      <StructuredData data={blogStructuredData(posts)} />
       <h1 id="blog-title" className="text-5xl font-bold tracking-tight sm:text-6xl">Blog</h1>
       <p className="mt-4 text-lg text-slate-400">{blogDescription}</p>
       {posts.length === 0 ? (

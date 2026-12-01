@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import StructuredData from "@/components/structured-data";
+import { defaultOpenGraph, postImage, postStructuredData } from "@/lib/structured-data";
 import BlogMarkdown from "@/components/blog-markdown";
 import { blogAuthor, blogPath, getBlogPostPath, siteUrl } from "@/sanity/blog-config";
 import { getPublishedBlogPostBySlug } from "@/sanity/blog-posts";
@@ -15,12 +17,15 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   if (!post) notFound();
 
   const url = new URL(getBlogPostPath(slug), siteUrl);
+  const image = postImage(post.cover, post.title);
   return {
     title: `${post.title} | Stephanto`,
     description: post.description,
     alternates: { canonical: url },
     openGraph: {
+      ...defaultOpenGraph,
       type: "article",
+      images: [image],
       url,
       title: post.title,
       description: post.description,
@@ -28,6 +33,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       modifiedTime: post.updatedAt,
       authors: [siteUrl],
     },
+    twitter: { card: "summary_large_image", site: "@StephantoDev", creator: "@StephantoDev", title: post.title, description: post.description, images: [image] },
   };
 }
 
@@ -36,17 +42,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const post = await getPublishedBlogPostBySlug(slug);
   if (!post) notFound();
 
-  const articleData = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    mainEntityOfPage: new URL(getBlogPostPath(slug), siteUrl).href,
-    headline: post.title,
-    description: post.description,
-    author: { "@type": "Person", name: blogAuthor, url: siteUrl },
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt,
-    inLanguage: "pt-BR",
-  };
 
   return (
     <div className="mx-auto max-w-[72ch]">
@@ -54,7 +49,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         Voltar ao blog
       </Link>
       <article className="mt-8 wrap-break-word">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleData).replace(/</g, "\\u003c") }} />
+        <StructuredData data={postStructuredData(post)} />
         <header className="mb-9 border-b border-neutral-800 pb-7">
           <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl">{post.title}</h1>
           <p className="mt-4 text-lg leading-relaxed text-slate-300">{post.description}</p>
