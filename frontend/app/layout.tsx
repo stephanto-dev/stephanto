@@ -59,11 +59,15 @@ export default function RootLayout({
         </Script>
       </head>
 
+      {/* ColorZilla can add cz-shortcut-listen to the body before React hydrates. */}
       <body
-        className={`${inter.variable} antialiased font-sans bg-background text-foreground`}
+        suppressHydrationWarning={process.env.NODE_ENV === "development"}
+        className={`${inter.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
       >
-        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-black focus:outline-2 focus:outline-offset-2">Pular para o conteúdo</a>
-        <main className="min-h-screen">{children}</main>
+        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-black focus:outline-2 focus:outline-offset-2">
+          Pular para o conteúdo
+        </a>
+        {children}
       </body>
     </html>
   );

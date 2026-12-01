@@ -4,89 +4,38 @@ import { useActionState } from "react";
 import { contactFormAction } from "@/app/actions";
 
 export default function ContactForm() {
-  const [state, formAction] = useActionState(contactFormAction, null);
+  const [state, formAction, isPending] = useActionState(contactFormAction, null);
+  const labelStyles = "text-sm font-medium text-foreground";
 
   return (
-    <>
-      <form
-        className="flex flex-1 flex-col gap-5 sm:gap-6 min-h-0"
-        action={formAction}
+    <form className="grid gap-5" action={formAction}>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-2">
+          <label htmlFor="nome" className={labelStyles}>Nome</label>
+          <input id="nome" name="nome" type="text" autoComplete="name" required className="form-field" />
+        </div>
+        <div className="grid gap-2">
+          <label htmlFor="email" className={labelStyles}>E-mail</label>
+          <input id="email" name="email" type="email" autoComplete="email" placeholder="seu@email.com" required className="form-field" />
+        </div>
+      </div>
+      <div className="grid gap-2">
+        <label htmlFor="assunto" className={labelStyles}>Assunto</label>
+        <input id="assunto" name="assunto" type="text" required className="form-field" />
+      </div>
+      <div className="grid gap-2">
+        <label htmlFor="mensagem" className={labelStyles}>Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows={6} required className="form-field resize-y" />
+      </div>
+      {state?.error && <p role="alert" className="text-sm text-red-800">{state.error}</p>}
+      {state?.success && <p role="status" className="text-sm text-green-800">Formulário recebido.</p>}
+      <button
+        type="submit"
+        disabled={isPending}
+        className="signal-action cursor-pointer justify-self-start disabled:cursor-wait disabled:opacity-70"
       >
-        <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
-          <div className="flex flex-1 flex-col gap-2 min-w-0 w-full">
-            <label
-              htmlFor="nome"
-              className="text-sm font-medium text-slate-400"
-            >
-              Nome
-            </label>
-            <input
-              id="nome"
-              type="text"
-              name="nome"
-              required
-              className="bg-background border border-[#2a2a2a] rounded-xl p-3 w-full text-sm sm:text-base"
-            />
-          </div>
-          <div className="flex flex-1 flex-col gap-2 min-w-0 w-full">
-            <label
-              htmlFor="email"
-              className="text-sm font-medium text-slate-400"
-            >
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              placeholder="seu@email.com"
-              required
-              className="bg-background border border-[#2a2a2a] rounded-xl p-3 w-full text-sm sm:text-base"
-            />
-          </div>
-        </div>
-        <div className="flex flex-col gap-2">
-          <label
-            htmlFor="assunto"
-            className="text-sm font-medium text-slate-400"
-          >
-            Assunto
-          </label>
-          <input
-            id="assunto"
-            type="text"
-            name="assunto"
-            required
-            className="bg-background border border-[#2a2a2a] rounded-xl p-3 text-sm sm:text-base"
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label
-            htmlFor="mensagem"
-            className="text-sm font-medium text-slate-400"
-          >
-            Mensagem
-          </label>
-          <textarea
-            id="mensagem"
-            name="mensagem"
-            required
-            className="bg-background border border-[#2a2a2a] rounded-xl p-3 resize-none flex-1 min-h-40 sm:min-h-56 text-sm sm:text-base"
-          />
-        </div>
-        {state?.error && <p className="text-sm text-red-400">{state.error}</p>}
-        {state?.success && (
-          <p className="text-sm text-green-400">
-            Formulário recebido.
-          </p>
-        )}
-        <button
-          type="submit"
-          className="bg-primary text-black font-bold px-4 py-3 rounded-xl w-full hover:cursor-pointer hover:bg-primary/80 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
-        >
-          Enviar mensagem
-        </button>
-      </form>
-    </>
+        {isPending ? "Enviando…" : "Enviar mensagem"}
+      </button>
+    </form>
   );
 }

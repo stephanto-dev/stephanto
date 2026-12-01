@@ -18,7 +18,7 @@ interface BlogPost extends BlogPostSummary {
   cover: { url: string | null; alt: string | null; dimensions: { width: number; height: number } | null } | null;
 }
 
-interface BlogPostListItem extends BlogPostSummary {
+export interface BlogPostListItem extends BlogPostSummary {
   cover: { url: string | null; alt: string | null } | null;
 }
 
