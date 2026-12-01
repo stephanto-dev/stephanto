@@ -12,12 +12,12 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  openGraph: { ...defaultOpenGraph, type: "website", url: siteUrl, title: "Vinícius Stephanto, engenheiro de software e fundador da Steffer", description: "Conheça o trabalho de Vinícius Stephanto, fundador da Steffer e especialista em desenvolvimento Fullstack" },
+  openGraph: { ...defaultOpenGraph, type: "website", url: siteUrl, title: "Stephanto | Founder & Developer", description: "Vinícius Stephanto, engenheiro de software full-stack e fundador da Steffer. Escrevo em português sobre arquitetura, bancos de dados e back-end." },
   twitter: { card: "summary_large_image", site: "@StephantoDev", creator: "@StephantoDev", images: [defaultImage] },
   alternates: { types: { "application/rss+xml": "/blog/rss.xml" } },
-  title: "Vinícius Stephanto, engenheiro de software e fundador da Steffer",
+  title: "Stephanto | Founder & Developer",
   description:
-    "Conheça o trabalho de Vinícius Stephanto, fundador da Steffer e especialista em desenvolvimento Fullstack",
+    "Vinícius Stephanto, engenheiro de software full-stack e fundador da Steffer. Escrevo em português sobre arquitetura, bancos de dados e back-end.",
   icons: {
     icon: "/web-app-manifest-192x192.png",
   },

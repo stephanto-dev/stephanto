@@ -79,6 +79,7 @@ export default async function Home() {
           </section>
           <section id="artigos" aria-labelledby="writing-title" className="site-panel scroll-mt-4 p-6 sm:p-8">
             <h2 id="writing-title" className="panel-title mb-3">Artigos do blog</h2>
+            <p className="mt-2 mb-3 leading-relaxed text-muted-foreground">Escrevo em português sobre engenharia de software, porque a melhor forma de aprender é ensinando. No <Link href={blogPath} className="text-link">blog</Link>, explico com exemplos e diagramas temas como escalabilidade de sistemas, replicação e sharding de bancos de dados, cache e CDN, JWT e sessão, pirâmide de testes e speculative fetching. Também conto o processo dos meus projetos pessoais, como o Caderno de Amigos, da ideia ao deploy.</p>
             {posts.length > 0 && (
               <ul>
                 {posts.slice(0, recentPostLimit).map((post) => (

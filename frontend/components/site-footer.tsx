@@ -12,6 +12,7 @@ export default function SiteFooter() {
         <div className="flex gap-4">
           <a href={siteLinks.github} className="inline-flex min-h-11 items-center hover:underline underline-offset-4">GitHub</a>
           <a href={siteLinks.linkedin} className="inline-flex min-h-11 items-center hover:underline underline-offset-4">LinkedIn</a>
+          <a href={siteLinks.x} className="inline-flex min-h-11 items-center hover:underline underline-offset-4" aria-label="X (antigo Twitter): @StephantoDev">X</a>
         </div>
       </div>
     </footer>
