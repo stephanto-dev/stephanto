@@ -3,9 +3,9 @@ import { defaultOpenGraph } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contato", types: { "application/rss+xml": "/blog/rss.xml" } },
-  openGraph: { ...defaultOpenGraph, type: "website", url: "/contato", title: "Contato | Stephanto", description: "Entre em contato com o Stephanto" },
+  openGraph: { ...defaultOpenGraph, type: "website", url: "/contato", title: "Contato | Stephanto", description: "Fale com Vinícius Stephanto, engenheiro de software full-stack e fundador da Steffer: e-mail, LinkedIn, GitHub e X." },
   title: "Contato | Stephanto",
-  description: "Entre em contato com o Stephanto",
+  description: "Fale com Vinícius Stephanto, engenheiro de software full-stack e fundador da Steffer: e-mail, LinkedIn, GitHub e X.",
 };
 
 export default function ContatoLayout({

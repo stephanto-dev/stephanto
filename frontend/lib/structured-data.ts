@@ -8,11 +8,11 @@ export const defaultOpenGraph = { siteName: blogAuthor, locale: "pt_BR", images:
 
 export const person = {
   "@type": "Person", "@id": personId, name: blogAuthor, url: siteUrl,
-  image: `${siteUrl}/Vinicius_Stephanto.jpg`, jobTitle: "Engenheiro de software full-stack",
+  image: { "@type": "ImageObject", url: `${siteUrl}/vinicius-stephanto-perfil.jpg`, width: 600, height: 900 }, jobTitle: "Engenheiro de software full-stack",
   description: "Engenheiro de software full-stack e fundador da Steffer. Trabalho com React, Node.js, Django e Python.",
-  worksFor: { "@type": "Organization", name: "Steffer", url: "https://steffer.com.br" },
+  worksFor: { "@type": "Organization", name: "Steffer", url: "https://www.steffer.com.br" },
   knowsAbout: ["React", "Node.js", "Django", "Python", "engenharia de software"],
-  sameAs: ["https://www.linkedin.com/in/vinicius-stephanto/", "https://github.com/stephanto-dev", "https://x.com/StephantoDev"],
+  sameAs: ["https://www.linkedin.com/in/vinicius-stephanto/", "https://github.com/stephanto-dev", "https://x.com/StephantoDev", "https://dev.to/stephanto"],
 };
 export const website = {
   "@type": "WebSite", "@id": websiteId, url: siteUrl, name: blogAuthor,
@@ -34,6 +34,14 @@ const homeCrumb = { name: "Início", url: `${siteUrl}/` };
 const blogCrumb = { name: "Blog", url: `${siteUrl}${blogPath}` };
 export function homeStructuredData() {
   return { "@context": "https://schema.org", "@graph": [person, website] };
+}
+export function contactStructuredData() {
+  const url = `${siteUrl}/contato`;
+  return { "@context": "https://schema.org", "@graph": [
+    { "@type": "ContactPage", "@id": `${url}#contactpage`, url, name: "Contato | Stephanto", inLanguage: "pt-BR", about: { "@id": personId }, mainEntity: { "@id": personId } },
+    { ...person, email: "vinicius@stephanto.com.br" },
+    breadcrumb([homeCrumb, { name: "Contato", url }]),
+  ] };
 }
 export function blogStructuredData(posts: PostSummary[]) {
   return { "@context": "https://schema.org", "@graph": [

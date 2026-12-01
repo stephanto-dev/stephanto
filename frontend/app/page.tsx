@@ -1,6 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { connection } from "next/server";
 import Header from "@/components/header";
 import Hero from "@/components/hero";
 import SiteAmbientLight from "@/components/site-ambient-light";
@@ -14,11 +13,11 @@ const recentPostLimit = 3;
 const stefferUrl = "https://www.steffer.com.br/";
 const friendsJournalPostSlug = "caderno-de-amigos-crm-pessoal";
 
+export const revalidate = 60;
+
 export const metadata = { alternates: { canonical: "/", types: { "application/rss+xml": "/blog/rss.xml" } } };
 
 export default async function Home() {
-  // Next.js must decide when to render this route before handling Sanity errors.
-  await connection();
   const posts = await getPublishedBlogPosts().catch((error: unknown) => {
     console.error("Falha ao carregar os artigos recentes na home.", error);
     return [];

@@ -33,6 +33,7 @@ export async function GET() {
     "",
     "## Feeds",
     `- [RSS](${siteUrl}/blog/rss.xml)`,
+    `- [Texto completo dos artigos](${siteUrl}/llms-full.txt)`,
     "",
     "## Artigos",
     ...articles,
@@ -41,6 +42,7 @@ export async function GET() {
     "- [LinkedIn](https://www.linkedin.com/in/vinicius-stephanto/)",
     "- [GitHub](https://github.com/stephanto-dev)",
     "- [X](https://x.com/StephantoDev)",
+    "- [dev.to](https://dev.to/stephanto)",
     "",
   ].join("\n");
 

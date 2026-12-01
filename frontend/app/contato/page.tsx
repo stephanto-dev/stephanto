@@ -1,3 +1,5 @@
+import StructuredData from "@/components/structured-data";
+import { contactStructuredData } from "@/lib/structured-data";
 import ContactDetail from "@/components/contact-detail";
 import ContactForm from "@/components/contact-form";
 import Header from "@/components/header";
@@ -10,6 +12,7 @@ export default function Contato() {
   return (
     <div className="site-atmosphere">
       <SiteAmbientLight />
+      <StructuredData data={contactStructuredData()} />
       <Header activePage="contact" />
       <main id="conteudo" tabIndex={-1} className="site-shell pb-6 focus:outline-none sm:pb-8">
         <header className="site-panel bg-intro p-6 sm:p-9 lg:p-11">

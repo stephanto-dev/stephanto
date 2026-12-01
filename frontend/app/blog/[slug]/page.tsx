@@ -92,7 +92,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <h2 className="text-xl font-semibold">{blogAuthor}</h2>
             </div>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              Engenheiro de software full-stack e fundador da <a href="https://steffer.com.br" className="text-link">Steffer</a>. Trabalho com React, Node.js, Django e Python.
+              Engenheiro de software full-stack e fundador da <a href="https://www.steffer.com.br/" className="text-link">Steffer</a>. Trabalho com React, Node.js, Django e Python.
             </p>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               <a href="https://x.com/StephantoDev" className="text-link">Siga no X</a>
