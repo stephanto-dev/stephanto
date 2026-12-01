@@ -20,7 +20,7 @@ export default function Header() {
             Início
           </Link>
           <Link
-            href="https://dev.to/stephanto"
+            href="/blog"
             className="hover:text-primary transition-all duration-300 hover:scale-105"
           >
             Blog

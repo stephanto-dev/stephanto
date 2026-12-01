@@ -116,3 +116,59 @@
   animation: fade-in-right 0.6s ease-out 0.2s forwards;
   opacity: 0;
 }
+
+.blog-markdown {
+  @apply space-y-5 text-base leading-[1.75] sm:text-lg;
+}
+
+.blog-markdown h1,
+.blog-markdown h2 {
+  @apply mt-10 text-2xl font-bold tracking-tight sm:text-3xl;
+}
+
+.blog-markdown h3,
+.blog-markdown h4,
+.blog-markdown h5,
+.blog-markdown h6 {
+  @apply mt-8 text-xl font-semibold;
+}
+
+.blog-markdown a {
+  @apply underline underline-offset-4;
+}
+
+.blog-markdown a:focus-visible {
+  @apply rounded-sm outline-2 outline-offset-2;
+}
+
+.blog-markdown ul {
+  @apply list-disc space-y-2 pl-6;
+}
+
+.blog-markdown ol {
+  @apply list-decimal space-y-2 pl-6;
+}
+
+.blog-markdown blockquote {
+  @apply border-l border-current pl-4;
+}
+
+.blog-markdown code {
+  @apply font-mono text-[0.9em];
+}
+
+.blog-markdown pre {
+  @apply overflow-x-auto rounded-lg border border-neutral-700 bg-neutral-900 p-4 text-slate-100;
+}
+
+.blog-markdown img {
+  @apply h-auto max-w-full rounded-lg;
+}
+
+.blog-markdown table {
+  @apply block max-w-full overflow-x-auto border-collapse text-left;
+}
+
+.blog-markdown :is(th, td) {
+  @apply border border-neutral-700 px-3 py-2 align-top;
+}
