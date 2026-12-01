@@ -31,7 +31,7 @@ export default function BlogMarkdown({ body }: { body: string }) {
               return sizedUrl.toString();
             };
             // eslint-disable-next-line @next/next/no-img-element
-            return <img {...props} src={imageUrl(1440)} srcSet={[640, 960, 1440].map((width) => `${imageUrl(width)} ${width}w`).join(", ")} sizes="(max-width: 72ch) 100vw, 72ch" width={dimensions ? Number(dimensions[1]) : undefined} height={dimensions ? Number(dimensions[2]) : undefined} alt={alt ?? ""} loading="lazy" decoding="async" />;
+            return <img {...props} src={imageUrl(1440)} srcSet={[640, 960, 1440].map((width) => `${imageUrl(width)} ${width}w`).join(", ")} sizes="(max-width: 80ch) 100vw, 80ch" width={dimensions ? Number(dimensions[1]) : undefined} height={dimensions ? Number(dimensions[2]) : undefined} alt={alt ?? ""} loading="lazy" decoding="async" />;
           },
         }}
         skipHtml

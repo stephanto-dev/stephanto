@@ -64,11 +64,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     openingBlock.replace(/\s+/g, " ").trim() === post.description.replace(/\s+/g, " ").trim();
 
   return (
-    <div className="site-panel mx-auto w-full max-w-4xl p-6 sm:p-10 lg:p-13">
+    <div className="site-panel mx-auto w-full max-w-5xl p-6 sm:p-10 lg:p-13">
       <Link href={blogPath} className="text-link inline-flex min-h-11 items-center text-sm font-medium">
         Voltar ao blog
       </Link>
-      <article className="mx-auto mt-5 max-w-[70ch] wrap-break-word sm:mt-8">
+      <article className="mx-auto mt-5 max-w-[80ch] wrap-break-word sm:mt-8">
         <StructuredData data={postStructuredData(post)} />
         <header className="mb-8 border-b border-rule pb-7 sm:mb-10">
           <h1 className="display-title text-[clamp(2.25rem,6vw,4rem)]">{post.title}</h1>
