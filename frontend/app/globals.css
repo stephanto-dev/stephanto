@@ -172,3 +172,15 @@
 .blog-markdown :is(th, td) {
   @apply border border-neutral-700 px-3 py-2 align-top;
 }
+
+/* Syntax colors for fenced blog code blocks, based on GitHub Dark. */
+.blog-markdown pre .hljs { color: #c9d1d9; }
+.blog-markdown pre .hljs-comment, .blog-markdown pre .hljs-quote { color: #8b949e; }
+.blog-markdown pre .hljs-keyword, .blog-markdown pre .hljs-selector-tag, .blog-markdown pre .hljs-literal { color: #ff7b72; }
+.blog-markdown pre .hljs-string, .blog-markdown pre .hljs-regexp, .blog-markdown pre .hljs-attr { color: #a5d6ff; }
+.blog-markdown pre .hljs-title, .blog-markdown pre .hljs-title.function_ { color: #d2a8ff; }
+.blog-markdown pre .hljs-number, .blog-markdown pre .hljs-symbol, .blog-markdown pre .hljs-variable, .blog-markdown pre .hljs-built_in { color: #ffa657; }
+.blog-markdown pre .hljs-type, .blog-markdown pre .hljs-class .hljs-title { color: #ffa657; }
+.blog-markdown pre .hljs-meta { color: #79c0ff; }
+.blog-markdown pre .hljs-addition { color: #aff5b4; background-color: #033a16; }
+.blog-markdown pre .hljs-deletion { color: #ffdcd7; background-color: #67060c; }

@@ -186,7 +186,8 @@ export default function Hero() {
               alt="Stephanto"
               width={500}
               height={500}
-              sizes="(max-width: 640px) 70vw, (max-width: 1024px) 45vw, 420px"
+              preload
+              sizes="(min-width: 1536px) 520px, (min-width: 1280px) 480px, (min-width: 1024px) 420px, (min-width: 768px) 360px, (min-width: 640px) 320px, 280px"
               className="object-cover object-center aspect-square w-full select-none pointer-events-none"
             />
           </div>

@@ -11,7 +11,6 @@ export const person = {
   image: defaultImage.url, jobTitle: "Engenheiro de software full-stack",
   description: "Engenheiro de software full-stack e fundador da Steffer. Trabalho com React, Node.js, Django e Python.",
   worksFor: { "@type": "Organization", name: "Steffer", url: "https://steffer.com.br" },
-  founderOf: { "@type": "Organization", name: "Steffer", url: "https://steffer.com.br" },
   knowsAbout: ["React", "Node.js", "Django", "Python", "engenharia de software"],
   sameAs: ["https://www.linkedin.com/in/vinicius-stephanto/", "https://github.com/stephanto-dev", "https://x.com/StephantoDev"],
 };
@@ -42,11 +41,12 @@ export function blogStructuredData(posts: PostSummary[]) {
     breadcrumb([homeCrumb, blogCrumb]),
   ] };
 }
-export function postStructuredData(post: PostSummary & { cover: Cover }) {
+export function postStructuredData(post: PostSummary & { cover: Cover; tags?: string[] | null; category?: string | null; author?: string | null }) {
   const url = `${siteUrl}${getBlogPostPath(post.slug)}`;
   const image = postImage(post.cover, post.title);
+  const author = post.author?.trim() || blogAuthor;
   return { "@context": "https://schema.org", "@graph": [
-    { "@type": "BlogPosting", "@id": `${url}#article`, headline: post.title, description: post.description, datePublished: post.publishedAt, dateModified: post.updatedAt, author: { "@type": "Person", "@id": personId, name: blogAuthor, url: siteUrl }, publisher: { "@id": personId }, image: { "@type": "ImageObject", url: image.url, width: image.width, height: image.height }, url, mainEntityOfPage: { "@type": "WebPage", "@id": url }, isPartOf: { "@id": blogId }, inLanguage: "pt-BR" },
+    { "@type": "BlogPosting", "@id": `${url}#article`, headline: post.title, description: post.description, datePublished: post.publishedAt, dateModified: post.updatedAt, author: author === blogAuthor ? { "@type": "Person", "@id": personId, name: author, url: siteUrl } : { "@type": "Person", name: author }, keywords: post.tags?.length ? post.tags : undefined, articleSection: post.category || undefined, publisher: { "@id": personId }, image: { "@type": "ImageObject", url: image.url, width: image.width, height: image.height }, url, mainEntityOfPage: { "@type": "WebPage", "@id": url }, isPartOf: { "@id": blogId }, inLanguage: "pt-BR" },
     breadcrumb([homeCrumb, blogCrumb, { name: post.title, url }]),
   ] };
 }

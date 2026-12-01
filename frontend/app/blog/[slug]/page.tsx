@@ -31,7 +31,9 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       description: post.description,
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
-      authors: [siteUrl],
+      authors: [post.author?.trim() || blogAuthor],
+      tags: post.tags?.length ? post.tags : undefined,
+      section: post.category || undefined,
     },
     twitter: { card: "summary_large_image", site: "@StephantoDev", creator: "@StephantoDev", title: post.title, description: post.description, images: [image] },
   };

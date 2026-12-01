@@ -4,6 +4,7 @@ import { defineConfig, defineField, defineType } from "sanity";
 import { structureTool, type UserViewComponent } from "sanity/structure";
 import BlogMarkdown from "@/components/blog-markdown";
 import {
+  blogAuthor,
   blogPostLimits,
   blogPostType,
   blogSlugPattern,
@@ -56,6 +57,9 @@ const blogPost = defineType({
         }),
       ],
     }),
+    defineField({ name: "tags", title: "Tags", type: "array", of: [{ type: "string" }], options: { layout: "tags" } }),
+    defineField({ name: "category", title: "Categoria", type: "string" }),
+    defineField({ name: "author", title: "Autor", type: "string", initialValue: blogAuthor }),
     defineField({
       name: "publishedAt",
       title: "Data de publicação",
