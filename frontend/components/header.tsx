@@ -9,6 +9,7 @@ export default function Header() {
         alt="Stephanto"
         width={60}
         height={60}
+        preload
         className="rounded-xl object-cover object-center w-12 h-12 sm:w-14 sm:h-14"
       />
       <nav className="w-full sm:w-auto">
