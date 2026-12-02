@@ -12,6 +12,26 @@ import { getPublishedBlogPosts } from "@/sanity/blog-posts";
 const recentPostLimit = 3;
 const stefferUrl = "https://www.steffer.com.br/";
 const friendsJournalPostSlug = "caderno-de-amigos-crm-pessoal";
+const projects = [
+  {
+    name: "Caderno de Amigos",
+    label: "Django e Vue",
+    description: "Um quadro digital para lembrar com quem faz tempo que não converso.",
+    href: getBlogPostPath(friendsJournalPostSlug),
+  },
+  {
+    name: "Teko",
+    label: "Steffer",
+    description: "Plataforma para organizar escalas médicas e trocar plantões pelo WhatsApp.",
+    href: "https://teko.steffer.com.br/",
+  },
+  {
+    name: "Vysion",
+    label: "Steffer",
+    description: "Plataforma para acompanhar pacientes e protocolos clínicos em neuroimunologia.",
+    href: "https://lp.vysion.steffer.com.br/",
+  },
+];
 
 export const revalidate = 60;
 
@@ -67,15 +87,21 @@ export default async function Home() {
 
         <div className="portfolio-grid">
           <section id="projetos" aria-labelledby="projects-title" className="site-panel scroll-mt-4 p-6 sm:p-8">
-            <h2 id="projects-title" className="panel-title mb-3">Projetos pessoais</h2>
-            <Link href={getBlogPostPath(friendsJournalPostSlug)} className="entry-link">
-              <div className="min-w-0">
-                <p className="mb-1 text-sm text-muted-foreground">Django e Vue</p>
-                <h3 className="entry-title text-xl">Caderno de Amigos</h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">Um quadro digital para lembrar com quem faz tempo que não converso.</p>
-              </div>
-              <ArrowUpRight aria-hidden="true" size={17} className="shrink-0" />
-            </Link>
+            <h2 id="projects-title" className="panel-title mb-3">Projetos</h2>
+            <ul>
+              {projects.map(({ name, label, description, href }) => (
+                <li key={href}>
+                  <Link href={href} className="entry-link">
+                    <div className="min-w-0">
+                      <p className="mb-1 text-sm text-muted-foreground">{label}</p>
+                      <h3 className="entry-title text-xl">{name}</h3>
+                      <p className="mt-2 leading-relaxed text-muted-foreground">{description}</p>
+                    </div>
+                    <ArrowUpRight aria-hidden="true" size={17} className="shrink-0" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
           <section id="artigos" aria-labelledby="writing-title" className="site-panel scroll-mt-4 p-6 sm:p-8">
             <h2 id="writing-title" className="panel-title mb-3">Artigos do blog</h2>
