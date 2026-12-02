@@ -15,7 +15,7 @@ const friendsJournalPostSlug = "caderno-de-amigos-crm-pessoal";
 const projects = [
   {
     name: "Caderno de Amigos",
-    label: "Django e Vue",
+    label: "Pessoal",
     description: "Um quadro digital para lembrar com quem faz tempo que não converso.",
     href: getBlogPostPath(friendsJournalPostSlug),
   },
